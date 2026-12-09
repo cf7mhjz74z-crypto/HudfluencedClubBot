@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HUDFLUENCED · Cloud Membership</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>*{box-sizing:border-box}body{margin:0;background:#111925;color:#edf5ff;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:620px;margin:auto;padding:28px 20px}header{font-size:11px;letter-spacing:3px;color:#b1d5ed;margin:6px 0 24px}.card{padding:24px;border:1px solid #40566d;border-radius:22px;background:linear-gradient(145deg,#243447,#151f2d)}.eyebrow{font-size:12px;letter-spacing:1.6px;color:#bed8e9}h1{font-size:clamp(29px,7vw,44px);line-height:1;letter-spacing:-1.6px;margin:18px 0}h1 span{color:#abd7f3}p{color:#b4c7d9}button{width:100%;border:0;border-radius:14px;background:#c5e5f7;color:#152636;font:inherit;font-weight:750;padding:15px;cursor:pointer;margin:8px 0}button:disabled{opacity:.6}#status{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:16px}.ok{color:#a7e1ce}.err{color:#ffc0c1}#profile{margin-top:16px;padding:18px;border:1px solid #456178;border-radius:14px;background:#142232}#nick{font-size:25px;font-weight:800;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.stats div{padding:8px 2px;background:#1f3345;border-radius:9px;text-align:center}.stats strong{display:block;font-size:22px;color:#b9def5}.stats small{font-size:10px;color:#b4c7d9}footer{font-size:11px;color:#b4c7d9;margin-top:24px;letter-spacing:.5px} label{display:block;color:#b4c7d9;font-size:13px;margin:16px 0 6px}input{width:100%;border:1px solid #456178;border-radius:12px;background:#111925;color:#edf5ff;font:inherit;padding:12px}input:focus{outline:2px solid #abd7f3}#save{margin-top:12px} [hidden]{display:none!important}</style></head>
-<body><main><header>✦ HUDFLUENCED CLUB / CLOUD TEST</header><section class="card"><div class="eyebrow">MEMBERSHIP / VOL. 03</div><h1>CLOUD <span>MEMBERSHIP.</span></h1><p>Проверяем сохранение имени участника в облаке. Избранное, достижения и коллекция остаются без изменений.</p><button id="load">Открыть облачный профиль</button><div id="status" role="status" aria-live="polite">Открой эту страницу как Mini App нашего бота.</div><section id="profile" hidden><div class="eyebrow">✦ MEMBER CARD</div><div id="nick"></div><div class="stats"><div><strong id="f">0</strong><small>Избранное</small></div><div><strong id="a">0</strong><small>Достижения</small></div><div><strong id="c">0</strong><small>Карточки</small></div></div><p id="created"></p><form id="edit"><label for="nickname">Имя участника · до 32 символов</label><input id="nickname" name="nickname" maxlength="32" required autocomplete="off" placeholder="Твой никнейм"><button id="save" type="submit">Сохранить имя в облаке</button></form></section></section><footer>UNOFFICIAL FAN PROJECT · CLOUD MEMBERSHIP TEST</footer></main>
+<body><main><header>✦ HUDFLUENCED CLUB / CLOUD TEST</header><section class="card"><div class="eyebrow">MEMBERSHIP / VOL. 04</div><h1>CLOUD <span>MEMBERSHIP.</span></h1><p>Проверяем единое облачное сохранение профиля. Тест не меняет коллекцию, избранное и достижения.</p><button id="load">Открыть облачный профиль</button><div id="status" role="status" aria-live="polite">Открой эту страницу как Mini App нашего бота.</div><section id="profile" hidden><div class="eyebrow">✦ MEMBER CARD</div><div id="nick"></div><div class="stats"><div><strong id="f">0</strong><small>Избранное</small></div><div><strong id="a">0</strong><small>Достижения</small></div><div><strong id="c">0</strong><small>Карточки</small></div></div><p id="created"></p><form id="edit"><label for="nickname">Имя участника · до 32 символов</label><input id="nickname" name="nickname" maxlength="32" required autocomplete="off" placeholder="Твой никнейм"><button id="save" type="submit">Сохранить имя в облаке</button></form><button id="testAll" type="button">Проверить синхронизацию</button><p id="syncStatus" role="status" aria-live="polite"></p></section></section><footer>UNOFFICIAL FAN PROJECT · CLOUD MEMBERSHIP TEST</footer></main>
 <script>
 'use strict';
 const endpoint='https://lekamdxgrsbggkgghonx.supabase.co/functions/v1/club-profile-';
@@ -42,4 +42,33 @@ el('edit').addEventListener('submit',e=>{
   if(!name||name.length>32||/[\u0000-\u001f\u007f]/.test(name)){show('Введи имя от 1 до 32 символов без управляющих символов.','err');return;}
   requestProfile(name);
 });
+
+const test=el('testAll');
+async function cloudCall(patch={}) {
+  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':key},body:JSON.stringify({initData:app.initData,...patch}),cache:'no-store',signal:AbortSignal.timeout(20000)});
+  const result=await response.json();
+  if(!response.ok||result.ok!==true||!result.profile)throw Error('HTTP '+response.status);
+  if(result.api_version!==4)throw Error('Обновление функции ещё не опубликовано');
+  return result.profile;
+}
+test.onclick=async()=>{
+  if(busy||!app?.initData)return;
+  busy=true; test.disabled=button.disabled=save.disabled=input.disabled=true;
+  const status=el('syncStatus');status.textContent='Проверяем запись и повторное чтение…';status.className='';
+  let original, written, marker;
+  try {
+    original=await cloudCall();
+    marker=crypto.randomUUID();
+    const progress={...original.progress,__cloud_test:marker};
+    written=await cloudCall({baseVersion:original.updated_at,favorites:original.favorites,achievements:original.achievements,collection:original.collection,progress});
+    const read=await cloudCall();
+    if(read.progress?.__cloud_test!==marker)throw Error('Запись не подтверждена');
+    for(const k of ['favorites','achievements','collection'])if(JSON.stringify(read[k])!==JSON.stringify(original[k]))throw Error('Данные изменились во время теста');
+    if(read.updated_at!==written.updated_at)throw Error('Профиль изменён на другом устройстве');
+    const restored=await cloudCall({baseVersion:read.updated_at,progress:original.progress});
+    if(restored.progress?.__cloud_test!==original.progress?.__cloud_test)throw Error('Не удалось очистить тест');
+    status.textContent='CLOUD SYNC READY ✓\nЗапись и повторное чтение подтверждены. Тестовая отметка удалена.';status.className='ok';
+  } catch(e) {status.textContent='Тест не завершён: '+e.message+(written?'\nВ профиле могла остаться служебная тестовая отметка.':'');status.className='err';}
+  finally{busy=false;test.disabled=button.disabled=save.disabled=input.disabled=false;}
+};
 </script></body></html>
