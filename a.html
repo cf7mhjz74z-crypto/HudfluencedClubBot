@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HUDFLUENCED · Cloud Membership</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>*{box-sizing:border-box}body{margin:0;background:#111925;color:#edf5ff;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:620px;margin:auto;padding:28px 20px}header{font-size:11px;letter-spacing:3px;color:#b1d5ed;margin:6px 0 24px}.card{padding:24px;border:1px solid #40566d;border-radius:22px;background:linear-gradient(145deg,#243447,#151f2d)}.eyebrow{font-size:12px;letter-spacing:1.6px;color:#bed8e9}h1{font-size:clamp(29px,7vw,44px);line-height:1;letter-spacing:-1.6px;margin:18px 0}h1 span{color:#abd7f3}p{color:#b4c7d9}button{width:100%;border:0;border-radius:14px;background:#c5e5f7;color:#152636;font:inherit;font-weight:750;padding:15px;cursor:pointer;margin:8px 0}button:disabled{opacity:.6}#status{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:16px}.ok{color:#a7e1ce}.err{color:#ffc0c1}#profile{margin-top:16px;padding:18px;border:1px solid #456178;border-radius:14px;background:#142232}#nick{font-size:25px;font-weight:800;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.stats div{padding:8px 2px;background:#1f3345;border-radius:9px;text-align:center}.stats strong{display:block;font-size:22px;color:#b9def5}.stats small{font-size:10px;color:#b4c7d9}footer{font-size:11px;color:#b4c7d9;margin-top:24px;letter-spacing:.5px} [hidden]{display:none!important}</style></head>
-<body><main><header>✦ HUDFLUENCED CLUB / CLOUD TEST</header><section class="card"><div class="eyebrow">MEMBERSHIP / VOL. 02</div><h1>CLOUD <span>MEMBERSHIP.</span></h1><p>Проверяем создание и повторную загрузку личного профиля через Telegram. Тест не меняет достижения, избранное или коллекцию.</p><button id="load">Открыть облачный профиль</button><div id="status" role="status" aria-live="polite">Открой эту страницу как Mini App нашего бота.</div><section id="profile" hidden><div class="eyebrow">✦ MEMBER CARD</div><div id="nick"></div><div class="stats"><div><strong id="f">0</strong><small>Избранное</small></div><div><strong id="a">0</strong><small>Достижения</small></div><div><strong id="c">0</strong><small>Карточки</small></div></div><p id="created"></p></section></section><footer>UNOFFICIAL FAN PROJECT · CLOUD MEMBERSHIP TEST</footer></main>
+<style>*{box-sizing:border-box}body{margin:0;background:#111925;color:#edf5ff;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:620px;margin:auto;padding:28px 20px}header{font-size:11px;letter-spacing:3px;color:#b1d5ed;margin:6px 0 24px}.card{padding:24px;border:1px solid #40566d;border-radius:22px;background:linear-gradient(145deg,#243447,#151f2d)}.eyebrow{font-size:12px;letter-spacing:1.6px;color:#bed8e9}h1{font-size:clamp(29px,7vw,44px);line-height:1;letter-spacing:-1.6px;margin:18px 0}h1 span{color:#abd7f3}p{color:#b4c7d9}button{width:100%;border:0;border-radius:14px;background:#c5e5f7;color:#152636;font:inherit;font-weight:750;padding:15px;cursor:pointer;margin:8px 0}button:disabled{opacity:.6}#status{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:16px}.ok{color:#a7e1ce}.err{color:#ffc0c1}#profile{margin-top:16px;padding:18px;border:1px solid #456178;border-radius:14px;background:#142232}#nick{font-size:25px;font-weight:800;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}.stats div{padding:8px 2px;background:#1f3345;border-radius:9px;text-align:center}.stats strong{display:block;font-size:22px;color:#b9def5}.stats small{font-size:10px;color:#b4c7d9}footer{font-size:11px;color:#b4c7d9;margin-top:24px;letter-spacing:.5px} label{display:block;color:#b4c7d9;font-size:13px;margin:16px 0 6px}input{width:100%;border:1px solid #456178;border-radius:12px;background:#111925;color:#edf5ff;font:inherit;padding:12px}input:focus{outline:2px solid #abd7f3}#save{margin-top:12px} [hidden]{display:none!important}</style></head>
+<body><main><header>✦ HUDFLUENCED CLUB / CLOUD TEST</header><section class="card"><div class="eyebrow">MEMBERSHIP / VOL. 03</div><h1>CLOUD <span>MEMBERSHIP.</span></h1><p>Проверяем сохранение имени участника в облаке. Избранное, достижения и коллекция остаются без изменений.</p><button id="load">Открыть облачный профиль</button><div id="status" role="status" aria-live="polite">Открой эту страницу как Mini App нашего бота.</div><section id="profile" hidden><div class="eyebrow">✦ MEMBER CARD</div><div id="nick"></div><div class="stats"><div><strong id="f">0</strong><small>Избранное</small></div><div><strong id="a">0</strong><small>Достижения</small></div><div><strong id="c">0</strong><small>Карточки</small></div></div><p id="created"></p><form id="edit"><label for="nickname">Имя участника · до 32 символов</label><input id="nickname" name="nickname" maxlength="32" required autocomplete="off" placeholder="Твой никнейм"><button id="save" type="submit">Сохранить имя в облаке</button></form></section></section><footer>UNOFFICIAL FAN PROJECT · CLOUD MEMBERSHIP TEST</footer></main>
 <script>
 'use strict';
 const endpoint='https://lekamdxgrsbggkgghonx.supabase.co/functions/v1/club-profile-';
@@ -14,18 +14,32 @@ app?.ready();
 if(app?.initData)show('Telegram подключён. Нажми кнопку для проверки.');
 else show('Нет данных Telegram. Открой Mini App через ссылку нашего бота.','err');
 function count(v){return Array.isArray(v)?v.length:0;}
-button.addEventListener('click',async()=>{
-  el('profile').hidden=true;
+let busy=false;
+const save=el('save'), input=el('nickname');
+async function requestProfile(nickname){
+  if(busy)return;
   if(!app?.initData){show('Нет данных Telegram. Открой Mini App через ссылку нашего бота.','err');return;}
-  button.disabled=true;show('Подтверждаем аккаунт и загружаем профиль…');
+  const editing=nickname!==undefined;
+  busy=true;button.disabled=true;save.disabled=true;input.disabled=true;
+  show(editing?'Сохраняем имя в облаке…':'Подтверждаем аккаунт и загружаем профиль…');
   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);
   try{
-    const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':key},body:JSON.stringify({initData:app.initData}),signal:controller.signal,cache:'no-store'});
+    const body={initData:app.initData};if(editing)body.nickname=nickname;
+    const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','apikey':key},body:JSON.stringify(body),signal:controller.signal,cache:'no-store'});
     const data=await res.json().catch(()=>null);
-    if(!res.ok||data?.ok!==true||!data.profile){show('Ошибка загрузки профиля · HTTP '+res.status+'\n'+(res.status===401?'Авторизация отклонена. Закрой и заново открой Mini App.':res.status===404?'Функция не найдена. Проверь её адрес.':res.status===500?'Сервер не смог загрузить профиль.':'Неожиданный ответ сервера.'),'err');return;}
-    const p=data.profile;el('nick').textContent=typeof p.nickname==='string'?p.nickname:'HUDLING';el('f').textContent=count(p.favorites);el('a').textContent=count(p.achievements);el('c').textContent=count(p.collection);
-    el('created').textContent=typeof p.created_at==='string'?'Дата создания: '+p.created_at:'';el('profile').hidden=false;show('CLOUD PROFILE READY ✓\nПрофиль получен из базы данных.','ok');button.textContent='Загрузить профиль повторно';
+    if(!res.ok||data?.ok!==true||!data.profile){show('Ошибка · HTTP '+res.status+'\n'+(res.status===401?'Авторизация отклонена. Закрой и заново открой Mini App.':res.status===400?'Проверь имя: от 1 до 32 символов.':res.status===404?'Функция не найдена.':res.status===500?'Сервер не смог обработать профиль.':'Неожиданный ответ сервера.'),'err');return;}
+    const p=data.profile;const name=typeof p.nickname==='string'?p.nickname:'HUDLING';
+    el('nick').textContent=name;input.value=name;el('f').textContent=count(p.favorites);el('a').textContent=count(p.achievements);el('c').textContent=count(p.collection);
+    el('created').textContent=typeof p.created_at==='string'?'Дата создания: '+p.created_at:'';el('profile').hidden=false;button.textContent='Загрузить профиль повторно';
+    if(editing&&name!==nickname){show('Сервер вернул прежнее имя. Проверь, опубликовано ли обновление функции.','err');return;}
+    show(editing?'NICKNAME SAVED ✓\nИмя подтверждено ответом сервера.':'CLOUD PROFILE READY ✓\nПрофиль получен из базы данных.','ok');
   }catch(e){show(e?.name==='AbortError'?'Сервер не ответил вовремя.':'Не удалось соединиться с сервером. Проверь интернет.','err');}
-  finally{clearTimeout(timeout);button.disabled=false;}
+  finally{clearTimeout(timeout);busy=false;button.disabled=false;save.disabled=false;input.disabled=false;}
+}
+button.addEventListener('click',()=>requestProfile());
+el('edit').addEventListener('submit',e=>{
+  e.preventDefault();const name=input.value.trim();
+  if(!name||name.length>32||/[\u0000-\u001f\u007f]/.test(name)){show('Введи имя от 1 до 32 символов без управляющих символов.','err');return;}
+  requestProfile(name);
 });
 </script></body></html>
